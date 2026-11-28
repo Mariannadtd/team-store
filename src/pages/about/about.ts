@@ -39,14 +39,15 @@ export function renderAboutPage(): HTMLElement {
       role: 'Lead Frontend Developer',
       githubNickname: 'Mariannadtd',
       githubUrl: 'https://github.com/Mariannadtd',
-      contribution: 'Task distribution, Products page',
+      contribution:
+        'Project structure and planning, Task distribution, Cart page and functionality',
     },
     {
       name: 'Vladislavs Bratusevs',
       role: 'Frontend Developer',
       githubNickname: 'vladBratu5evs',
       githubUrl: 'https://github.com/vladBratu5evs',
-      contribution: 'About page, Header section',
+      contribution: 'About & product pages, Header section, filter functionality, initial design',
     },
   ];
 
@@ -54,8 +55,10 @@ export function renderAboutPage(): HTMLElement {
     const memberItem = createElement('div', 'grid-item');
     const nameItem = createElement('h3', '', member.name);
 
-    const detailsList = createElement('ul', '');
-    const roleItem = createElement('li', '', `Role: ${member.role}`);
+    const detailsList = createElement('ul', 'details-list');
+    const roleItem = createElement('li', '', `Role: `);
+    const roleSpan = createElement('span', '', `${member.role}`);
+    roleItem.append(roleSpan);
 
     const gitHubItem = createElement('li', '', 'GitHub: ');
     const gitHubLink = createElement('a', '', member.githubNickname);
@@ -64,7 +67,9 @@ export function renderAboutPage(): HTMLElement {
     gitHubLink.rel = 'noopener noreferrer';
     gitHubItem.append(gitHubLink);
 
-    const contributionItem = createElement('li', '', `Contributions: ${member.contribution}`);
+    const contributionItem = createElement('li', '', `Contribution: `);
+    const contributionText = createElement('span', '', `${member.contribution}`);
+    contributionItem.append(contributionText);
 
     detailsList.append(roleItem, gitHubItem, contributionItem);
     memberItem.append(nameItem, detailsList);

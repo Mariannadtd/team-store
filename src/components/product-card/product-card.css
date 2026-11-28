@@ -53,3 +53,8 @@ ul {
 .full-text {
   padding: 0 10px;
 }
+
+.price {
+  color: var(--color-accent);
+  font-weight: 700;
+}
