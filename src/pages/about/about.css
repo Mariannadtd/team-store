@@ -13,6 +13,10 @@
   border-radius: 30px;
 }
 
+.grid-item ul {
+  text-align: left;
+}
+
 .about-container {
   display: flex;
   flex-direction: column;
@@ -20,8 +24,18 @@
   gap: 20px;
 }
 
+.details-list {
+  list-style-type: none;
+  justify-content: flex-start;
+}
+
 li {
   margin-bottom: 10px;
+  color: var(--color-secondary);
+}
+
+li span {
+  color: var(--color-text);
 }
 
 .shop-name {

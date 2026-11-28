@@ -1,63 +1,41 @@
 import './product-card.css';
 import { createButton } from '../UI/button/button.js';
 import type { Product } from '../../types/product.js';
+import { createElement } from '../../utils/create-element.js';
 
 export function createProductCard(
   product: Product,
   onAddToCart: (product: Product) => boolean,
   isInCart: boolean,
 ): HTMLElement {
-  const card = document.createElement('div');
-  card.className = 'product-card';
+  const card = createElement('div', 'product-card');
 
-  const imgContainer = document.createElement('div');
-  imgContainer.className = 'img-container';
-
+  const imgContainer = createElement('div', 'img-container');
   const img = document.createElement('img');
   img.src = product.image;
   img.alt = `${product.brand} ${product.model}`;
-
   imgContainer.append(img);
 
-  const title = document.createElement('h3');
-  title.textContent = product.title;
-
-  const description = document.createElement('p');
-  description.textContent = product.description;
-
-  const producInfoText = document.createElement('p');
-  producInfoText.textContent = 'Info:';
-  producInfoText.className = 'infospec-heading';
-
-  const productInfo = document.createElement('ul');
-
-  const brandModel = document.createElement('li');
-  brandModel.textContent = `${product.brand} ${product.model}`;
-
-  const price = document.createElement('li');
-  price.textContent = `Price: $${product.price.toFixed(2)}`;
+  const title = createElement('h3', '', product.title);
+  const description = createElement('p', '', product.description);
+  const producInfoText = createElement('p', 'infospec-heading', 'Info:');
+  const productInfo = createElement('ul');
+  const brandModel = createElement('li', '', `${product.brand} ${product.model}`);
+  const price = createElement('li', '', 'Price: ');
+  const priceAmount = createElement('span', 'price', `$${product.price.toFixed(2)}`);
+  price.append(priceAmount);
 
   productInfo.append(producInfoText, brandModel, price);
 
-  const producSpecText = document.createElement('p');
-  producSpecText.textContent = 'specs:';
-  producSpecText.className = 'infospec-heading';
-
+  const producSpecText = createElement('p', 'infospec-heading', 'specs:');
   const productSpecs = document.createElement('ul');
-
-  const simCards = document.createElement('li');
-  simCards.textContent = `SIM Cards: ${product.specs.simCards}`;
-
-  const bluetooth = document.createElement('li');
-  bluetooth.textContent = `Bluetooth: ${product.specs.bluetooth ? 'Yes' : 'No'}`;
-
-  const camera = document.createElement('li');
-  camera.textContent = `Camera: ${product.specs.camera}`;
+  const simCards = createElement('li', '', `SIM Cards: ${product.specs.simCards}`);
+  const bluetooth = createElement('li', '', `Bluetooth: ${product.specs.bluetooth ? 'Yes' : 'No'}`);
+  const camera = createElement('li', '', `Camera: ${product.specs.camera}`);
 
   productSpecs.append(producSpecText, simCards, bluetooth, camera);
 
-  const productFullSummary = document.createElement('div');
-  productFullSummary.className = 'infospec-summary';
+  const productFullSummary = createElement('div', 'infospec-summary');
   productFullSummary.append(productInfo, productSpecs);
 
   let buttonText = 'Add to cart';
@@ -83,8 +61,7 @@ export function createProductCard(
     },
   });
 
-  const fullTextContent = document.createElement('div');
-  fullTextContent.className = 'full-text';
+  const fullTextContent = createElement('div', 'full-text');
   fullTextContent.append(title, description, productFullSummary);
 
   card.append(imgContainer, fullTextContent, addToCartButton);
