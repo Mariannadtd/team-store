@@ -3,6 +3,7 @@ import catalogData from '../../data/products.json';
 import { cartStore } from '../../store/cart-store.js';
 import type { Product } from '../../types/product.js';
 import { createElement } from '../../utils/create-element.js';
+import { calculateCartTotal } from '../../utils/calculate-cart-total.js';
 import './cart.css';
 
 const catalog: Product[] = catalogData;
@@ -14,7 +15,6 @@ export function renderCartPage(): HTMLElement {
   const cartList = createElement('ul', 'cart-list');
 
   const cartEntries = cartStore.getItems();
-  let cartTotal = 0;
 
   for (const cartEntry of cartEntries) {
     const productDetails = catalog.find((catalogItem) => catalogItem.id === cartEntry.productId);
@@ -76,8 +76,6 @@ export function renderCartPage(): HTMLElement {
 
     const itemSubtotal = productDetails.price * cartEntry.quantity;
 
-    cartTotal += itemSubtotal;
-
     const formattedSubtotal = `$${itemSubtotal.toFixed(2)}`;
     const subtotal = createElement('strong', 'cart-item-subtotal', formattedSubtotal);
 
@@ -99,7 +97,7 @@ export function renderCartPage(): HTMLElement {
 
     cartList.append(cartItem);
   }
-
+  const cartTotal = calculateCartTotal(cartEntries, catalog);
   const formattedTotal = `$${cartTotal.toFixed(2)}`;
 
   const summary = createElement('aside', 'cart-summary');
