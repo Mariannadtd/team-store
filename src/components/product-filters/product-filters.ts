@@ -21,10 +21,6 @@ export function filterProducts(products: Product[], filters: ProductFilters): Pr
       return false;
     }
 
-    if (filters.a2dp && !product.specs.a2dp) {
-      return false;
-    }
-
     if (filters.memoryCard !== 'all' && product.specs.memoryCard !== filters.memoryCard) {
       return false;
     }
@@ -73,7 +69,6 @@ export function createProductFilters(
     category: 'all',
     stock: 'all',
     bluetooth: false,
-    a2dp: false,
     memoryCard: 'all',
   };
 

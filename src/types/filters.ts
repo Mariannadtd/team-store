@@ -2,7 +2,6 @@ export interface ProductFilters {
   category: string;
   stock: StockStatus;
   bluetooth: boolean;
-  a2dp: boolean;
   memoryCard: string;
 }
 
