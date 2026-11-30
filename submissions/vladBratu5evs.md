@@ -1,4 +1,6 @@
-# Team Store (Vintage mobile phones)
+# Team Store
+
+# Vintage mobile phones
 
 ## Team
 
